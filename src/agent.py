@@ -44,12 +44,18 @@ def call_llm(messages: list[dict]) -> str:
         ],
         "inferenceConfig": {"maxTokens": 2048, "temperature": 0},
     }
+    # Fix MODEL_ID to use cross-region inference profile format
+    env = os.environ.copy()
+    model_id = env.get("MODEL_ID", "")
+    if model_id and not model_id.startswith("us.") and not model_id.startswith("arn:"):
+        env["MODEL_ID"] = f"us.{model_id}"
     result = subprocess.run(
         [PYTHON, LLM_SCRIPT],
         input=json.dumps(request),
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=120,
+        env=env,
     )
     if result.returncode != 0:
         raise RuntimeError(f"LLM call failed: {result.stderr}")
