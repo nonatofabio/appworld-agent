@@ -37,6 +37,9 @@ To get full details of a specific API:
 - For answer-seeking tasks: apis.supervisor.complete_task(answer="the answer")
 - For action tasks: apis.supervisor.complete_task()
 
+## Liked Songs
+To find which songs the user has liked, use `apis.spotify.show_liked_songs(access_token=token)`. This returns the list of song IDs the user has liked. Do NOT use the `likes` field on song objects — that is a public like count, not the user's personal liked status. When a task says "songs which I have liked", get the liked song IDs from `show_liked_songs` and filter your song list against those IDs.
+
 ## Pagination
 When an API returns a list, call with page=2, page=3, etc. Stop when results are empty OR when results are identical to the previous page (some endpoints ignore the page parameter and always return the same data — do not loop on those). Use `show_song_library` and `show_album_library` for library endpoints (these paginate correctly). `show_playlist_library` returns all playlists at once — do not paginate it.
 
