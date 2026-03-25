@@ -38,7 +38,7 @@ To get full details of a specific API:
 - For action tasks: apis.supervisor.complete_task()
 
 ## Pagination
-When an API returns paginated results, call it again with page=2, page=3, etc. until results are empty.
+When an API returns a list, call with page=2, page=3, etc. Stop when results are empty OR when results are identical to the previous page (some endpoints ignore the page parameter and always return the same data — do not loop on those). Use `show_song_library` and `show_album_library` for library endpoints (these paginate correctly). `show_playlist_library` returns all playlists at once — do not paginate it.
 
 ## Rules
 1. The system shall print all API results to see them in the next step.
